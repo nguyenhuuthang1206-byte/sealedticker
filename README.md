@@ -4,7 +4,7 @@
 
 Track: Flap, *Privacy-Powered Token Launches* (BNB Privacy Hackathon).
 
-[Live demo](https://nguyenhuuthang1206-byte.github.io/sealedticker/)
+[Live demo](https://nguyenhuuthang1206-byte.github.io/sealedticker/) · [Video](https://youtu.be/njVCIhEOD-Q)
 
 ## The problem
 
