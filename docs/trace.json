@@ -1,0 +1,67 @@
+{
+ "chainId": 97,
+ "forkBlock": 149535229,
+ "portal": "0x000042108465206185A077Edc3F3fd2b49060000",
+ "trace": [
+  {
+   "step": "create launcher via Portal.newLauncher",
+   "gas": 2110883,
+   "block": 149535231
+  },
+  {
+   "step": "create launcher via Portal.newLauncher",
+   "gas": 2110883,
+   "block": 149535232
+  },
+  {
+   "step": "alice contributes 4 BNB",
+   "gas": 69674,
+   "block": 149535234
+  },
+  {
+   "step": "bob contributes 6 BNB",
+   "gas": 75814,
+   "block": 149535236
+  },
+  {
+   "step": "opening revealed, token launched",
+   "gas": 4259489,
+   "block": 149535239
+  },
+  {
+   "step": "alice claims",
+   "gas": 183760,
+   "block": 149535240
+  },
+  {
+   "step": "bob claims",
+   "gas": 161860,
+   "block": 149535241
+  },
+  {
+   "step": "result",
+   "token": "0x9Fa18a3720Fed4a609ca7e9babD9527D8cE27777",
+   "pool": "0x88ffA36356b4FD2D912BF1068A9F6ec85E918723"
+  },
+  {
+   "step": "create launcher via Portal.newLauncher",
+   "gas": 2110883,
+   "block": 149535244
+  },
+  {
+   "step": "refund after silent creator",
+   "gas": 37276,
+   "block": 149535248
+  },
+  {
+   "step": "create launcher via Portal.newLauncher",
+   "gas": 2110883,
+   "block": 149535249
+  },
+  {
+   "step": "create launcher via Portal.newLauncher",
+   "gas": 2110883,
+   "block": 149535257
+  }
+ ]
+}

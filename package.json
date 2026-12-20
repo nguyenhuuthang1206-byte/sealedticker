@@ -1,0 +1,24 @@
+{
+  "name": "sealedticker",
+  "version": "1.0.0",
+  "description": "Flap Pool Launch launcher with a sealed token identity",
+  "scripts": {
+    "build": "esbuild web/app.js --bundle --minify --outfile=docs/app.js",
+    "test": "hardhat test",
+    "serve": "node scripts/serve.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "GPL-3.0-only",
+  "type": "commonjs",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-ethers": "^3.1.4",
+    "@openzeppelin/contracts": "^4.9.6",
+    "@openzeppelin/contracts-upgradeable": "^4.9.6",
+    "esbuild": "^0.28.2",
+    "ethers": "^6.18.0",
+    "hardhat": "2.26",
+    "mocha": "^12.0.3",
+    "solady": "^0.1.27"
+  }
+}

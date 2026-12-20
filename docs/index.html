@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SealedTicker: raise first, reveal the name at launch</title>
+<meta name="description" content="A Flap Pool Launch launcher that keeps a token's name and ticker sealed until its raise is full.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><strong>SealedTicker</strong><nav><a href="#seal">Seal</a><a href="#check">Verify</a><a href="#run">Test run</a><a href="https://github.com/nguyenhuuthang1206-byte/sealedticker">Code</a></nav></header>
+<main>
+<h1>Raise first. Reveal the name at launch.</h1>
+<p>A normal launch page announces the token's name and ticker before the raise is full, so copies can appear first and snipers know what to watch for. SealedTicker is a Flap Pool Launch launcher that publishes the <em>terms</em> from the start and keeps the <em>identity</em> sealed until the launch transaction itself.</p>
+<p class="note">Prototype. Tested on a local fork of BNB Smart Chain testnet against the live Flap Portal. Not deployed to a public chain and not audited.</p>
+
+<div class="compare">
+<div><h2>Public from block one</h2><ul>
+<li>Raise target and deadlines</li><li>50% of supply to the pool, 50% to backers</li><li>1% buy and sell tax for 30 days, all to liquidity</li><li>No creator share, no creator buy</li><li>The seal (a hash)</li></ul></div>
+<div><h2>Sealed until launch</h2><ul>
+<li>Token name</li><li>Ticker</li><li>Metadata (logo, description, links)</li></ul>
+<p class="small">The creator can hand the opening file to chosen backers, who check it against the seal before contributing.</p></div>
+</div>
+
+<h2 id="seal">1. Seal an identity</h2>
+<p>Everything below is computed in your browser. Nothing is sent anywhere.</p>
+<form id="make">
+<label>Token name<input id="name" value="Quiet Otter" required></label>
+<label>Ticker<input id="symbol" value="OTTER" required></label>
+<label>Metadata CID<input id="meta" value="bafkreiexample"></label>
+<label>Creator address<input id="creator" value="0xF09230db86A38e6fA8bB47e4736E6370Cfd0e064" required></label>
+<button class="primary">Make the seal</button>
+<output id="sealOut" aria-live="polite"></output>
+</form>
+
+<h2 id="check">2. Verify an opening file</h2>
+<p>This is what a backer does with a file received from the creator. Change one letter and it fails.</p>
+<form id="verify">
+<label class="wide">Seal published on chain<input id="vseal" required></label>
+<label class="wide">Opening file<textarea id="vfile" rows="8" required></textarea></label>
+<button class="primary">Check</button>
+<output id="vOut" aria-live="polite"></output>
+</form>
+
+<h2>Where the money can go</h2>
+<div class="scroll"><table><tr><th>Situation</th><th>Outcome</th></tr>
+<tr><td>Target reached, opening revealed in time</td><td>Whole raise seeds the pool, liquidity locked by the Portal, backers claim tokens pro rata</td></tr>
+<tr><td>Target reached, nobody reveals before the window ends</td><td>Every backer refunds</td></tr>
+<tr><td>Target missed at the deadline</td><td>Every backer refunds</td></tr></table></div>
+<p>There is no owner, no withdraw function and no upgrade path. Anyone holding the opening can launch once the raise is full, because no term is left to choose.</p>
+
+<h2 id="run">3. Test run on the fork</h2>
+<p id="meta-run" class="small"></p>
+<div class="scroll"><table id="trace"><tr><th>Step</th><th class="num">Gas</th></tr></table></div>
+<p class="small">These transactions ran on a local fork, so they are not on a block explorer. Run <code>npm test</code> to reproduce them.</p>
+<p id="live" class="small">Reading the Flap Portal on BSC testnet…</p>
+
+<h2>What this does not protect</h2>
+<ul>
+<li>Contributions, wallets and amounts are public. This hides the identity of the token, not of the backers.</li>
+<li>The creator knows the name. Backers without the opening file are backing terms and a creator, not a brand.</li>
+<li>The reveal transaction is visible in the mempool. The token and pool are created in that same transaction, but a copy under the same name can still follow.</li>
+<li>A creator who stays silent costs backers time, not money.</li>
+<li>Without a random blind, a short ticker could be guessed from the seal. The blind is 32 random bytes; keep it secret until reveal.</li>
+</ul>
+</main>
+<footer>Built for the Flap track, BNB Privacy Hackathon.</footer>
+<script src="app.js"></script>
+</body>
+</html>
